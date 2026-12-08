@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cs3-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs3-backend
+  template:
+    metadata:
+      labels:
+        app: cs3-backend
+    spec:
+      containers:
+        - name: backend
+          image: 109024172583.dkr.ecr.eu-central-1.amazonaws.com/cs3-backend:v2
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: hr-db-secret
+          ports:
+            - containerPort: 8000

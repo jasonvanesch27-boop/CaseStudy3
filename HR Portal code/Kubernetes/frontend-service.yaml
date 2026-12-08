@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cs3-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: cs3-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cs3-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: cs3-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP
+      

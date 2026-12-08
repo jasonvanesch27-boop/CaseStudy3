@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hire Employee</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>HR Portal</h2>
+        <p>Employee Management</p>
+
+        <nav>
+            <a href="admin.html">Dashboard</a>
+            <a href="hire.html" class="active">Hire Employee</a>
+        </nav>
+
+        <button id="logout-button" disabled>Log out</button>
+    </aside>
+
+    <main class="main-content">
+        <h1>Hire Employee</h1>
+
+        <form id="hire-form">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+
+            <label for="department">Department</label>
+            <select id="department" required>
+                <option value="">Select department</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+            </select>
+
+            <label for="role">Job Role</label>
+            <input type="text" id="role" required>
+
+            <button type="submit">Hire Employee</button>
+
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

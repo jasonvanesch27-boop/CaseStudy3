@@ -576,6 +576,34 @@ resource "aws_iam_role" "k3s" {
   })
 }
 
+resource "aws_iam_role_policy" "k3s_ecr" {
+  name = "CS3-K3s-ECR-Policy"
+  role = aws_iam_role.k3s.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = "ecr:GetAuthorizationToken"
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:BatchGetImage"
+        ]
+        Resource =[
+          aws_ecr_repository.backend.arn,
+          aws_ecr_repository.frontend.arn
+        ]
+      }
+    ]
+  })
+}
+
 resource "aws_iam_role" "reverse_proxy" {
   name = "CS3-Reverse-Proxy-Role"
 
@@ -684,12 +712,11 @@ resource "aws_launch_template" "employee" {
 }
 
 data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109477"]
+  owners = ["099720109477"]
 
   filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+    name   = "image-id"
+    values = ["ami-02b235f0c6ba82ba2"]
   }
 }
 
@@ -888,6 +915,34 @@ resource "aws_subnet" "private_storage_a" {
 
   tags = {
     Name    = "CS3-Private-Storage-A"
+    Project = "CS3"
+  }
+}
+
+resource "aws_ecr_repository" "backend" {
+  name                 = "cs3-backend"
+  image_tag_mutability = "IMMUTABLE"
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+
+  tags = {
+    Name    = "CS3-Backend-ECR"
+    Project = "CS3"
+  }
+}
+
+resource "aws_ecr_repository" "frontend" {
+  name                 = "cs3-frontend"
+  image_tag_mutability = "IMMUTABLE"
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+
+  tags = {
+    Name    = "CS3-Frontend-ECR"
     Project = "CS3"
   }
 }

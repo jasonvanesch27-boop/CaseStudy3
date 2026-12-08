@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cs3-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs3-frontend
+  template:
+    metadata:
+      labels:
+        app: cs3-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: 109024172583.dkr.ecr.eu-central-1.amazonaws.com/cs3-frontend:v2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80

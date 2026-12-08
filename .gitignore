@@ -1,0 +1,7 @@
+# Database credentials
+ww database user.txt
+
+# Python
+.venv/
+__pycache__/
+.env

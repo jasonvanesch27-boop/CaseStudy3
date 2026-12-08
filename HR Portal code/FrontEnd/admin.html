@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Portal - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>HR Portal</h2>
+        <p>Employee Management</p>
+
+        <nav>
+            <a href="admin.html" class="active">Dashboard</a>
+            <a href="hire.html">Hire Employee</a>
+        </nav>
+
+        <button id="logout-button" disabled>Log out</button>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Admin Dashboard</h1>
+            <span>Administrator</span>
+        </header>
+
+        <!-- Employee statistics -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <h3>Total Employees</h3>
+                <p id="total-employees">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Employees</h3>
+                <p id="active-employees">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Employees</h3>
+                <p id="pending-employees">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Inactive Employees</h3>
+                <p id="inactive-employees">0</p>
+            </div>
+
+        </section>
+
+        <!-- Employee overview -->
+        <section class="employee-section" id="employees">
+
+            <div class="section-header">
+                <h2>Employee Overview</h2>
+                <a href="hire.html" class="primary-button">
+                    + Hire Employee
+                </a>
+            </div>
+
+            <!-- Employee table -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employee-table">
+                    <tr>
+                        <td colspan="7">No employees loaded</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript connection -->
+    <script src="script.js"></script>
+
+</body>
+</html>
